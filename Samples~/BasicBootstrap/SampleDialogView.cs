@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace RafaelDiasMoraes.UI.Samples
+namespace RafosDev.UI.Samples
 {
     public sealed class SampleDialogView : BaseView
     {

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using Object = UnityEngine.Object;
 
-namespace RafaelDiasMoraes.UI
+namespace RafosDev.UI
 {
     /// <summary>Caller-owned, main-thread service. Owns instances, never its injected dependencies.</summary>
     public sealed class UIManager : IDisposable

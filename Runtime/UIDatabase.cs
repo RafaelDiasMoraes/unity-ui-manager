@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RafaelDiasMoraes.UI
+namespace RafosDev.UI
 {
     [CreateAssetMenu(fileName = "UIDatabase", menuName = "UI Manager/UI Database")]
     public sealed class UIDatabase : ScriptableObject

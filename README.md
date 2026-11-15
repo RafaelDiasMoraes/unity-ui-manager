@@ -1,6 +1,6 @@
 # Unity UI Manager
 
-`com.rafaeldiasmoraes.ui-manager` · `0.1.0` · namespace `RafaelDiasMoraes.UI`
+`com.rafosdev.ui-manager` · `0.2.0` · namespace `RafosDev.UI`
 
 A small, code-only Unity UI package extracted from dobra-dobra's typed view/database/controller pattern. **UIManager is an ordinary C# class**, not a MonoBehaviour or singleton. Your application constructs it, owns its lifetime and passes it to controllers.
 
@@ -9,7 +9,7 @@ A small, code-only Unity UI package extracted from dobra-dobra's typed view/data
 In Package Manager, choose **Install package from git URL** and enter:
 
 ```text
-https://github.com/RafaelDiasMoraes/unity-ui-manager.git#v0.1.0
+https://github.com/RafaelDiasMoraes/unity-ui-manager.git#v0.2.0
 ```
 
 This repository is private. Your local Git client must have repository access;
@@ -22,7 +22,7 @@ do not embed access tokens in Unity manifests or commit credentials.
 ```json
 {
   "dependencies": {
-    "com.rafaeldiasmoraes.ui-manager": "file:C:/Users/rafo/Documents/GitHub/unity-ui-manager"
+    "com.rafosdev.ui-manager": "file:C:/Users/rafo/Documents/GitHub/unity-ui-manager"
   }
 }
 ```
@@ -34,7 +34,7 @@ The path is machine-specific. This package does not modify or install itself int
 Construct the manager from your application's bootstrap, composition root or state owner:
 
 ```csharp
-using RafaelDiasMoraes.UI;
+using RafosDev.UI;
 
 // root: caller-owned Transform; database: Inspector-assigned UIDatabase asset.
 var uiManager = new UIManager(root, database);

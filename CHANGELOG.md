@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Rename package ID to `com.rafosdev.ui-manager` and namespaces/assemblies to `RafosDev.UI`.
+- Update sample references and installation instructions. The previous tag remains unchanged.
+
 ## 0.1.0
 
 - Extract typed view lookup, pooling and view/controller lifecycle into a standalone UPM package.

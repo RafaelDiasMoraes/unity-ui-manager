@@ -1,7 +1,7 @@
 #nullable enable
 using System;
 
-namespace RafaelDiasMoraes.UI
+namespace RafosDev.UI
 {
     /// <summary>Owns one view lease. Override hooks, not lifecycle methods, for balanced cleanup.</summary>
     public abstract class BaseViewController<T> : IDisposable where T : BaseView

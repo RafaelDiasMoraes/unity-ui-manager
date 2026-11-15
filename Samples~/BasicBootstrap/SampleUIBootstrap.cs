@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace RafaelDiasMoraes.UI.Samples
+namespace RafosDev.UI.Samples
 {
     /// <summary>Application-owned MonoBehaviour adapter; UIManager itself is an ordinary C# object.</summary>
     public sealed class SampleUIBootstrap : MonoBehaviour

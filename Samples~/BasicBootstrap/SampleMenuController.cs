@@ -1,7 +1,7 @@
 #nullable enable
 using UnityEngine;
 
-namespace RafaelDiasMoraes.UI.Samples
+namespace RafosDev.UI.Samples
 {
     public sealed class SampleMenuController : BaseViewController<SampleMenuView>
     {

@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace RafaelDiasMoraes.UI
+namespace RafosDev.UI
 {
     [RequireComponent(typeof(Canvas), typeof(CanvasGroup))]
     public class BaseView : MonoBehaviour

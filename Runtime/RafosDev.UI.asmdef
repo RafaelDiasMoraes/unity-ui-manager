@@ -1,7 +1,7 @@
 {
-  "name": "RafaelDiasMoraes.UI.Samples",
-  "rootNamespace": "RafaelDiasMoraes.UI.Samples",
-  "references": ["RafaelDiasMoraes.UI", "UnityEngine.UI"],
+  "name": "RafosDev.UI",
+  "rootNamespace": "RafosDev.UI",
+  "references": ["UnityEngine.UI"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
