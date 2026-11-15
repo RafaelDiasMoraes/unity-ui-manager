@@ -1,0 +1,9 @@
+# Local IDE/build output; Unity owns generation of metadata.
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+.DS_Store
