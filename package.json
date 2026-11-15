@@ -1,20 +1,13 @@
 {
   "name": "com.rafosdev.ui-manager",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "UI Manager",
-  "description": "Constructor-injected Unity UI view pooling and typed view/controller lifecycle without singletons.",
+  "description": "Original typed view/database/controller pattern with a plain C# UIManager.",
   "unity": "6000.0",
   "author": {
     "name": "Rafael Dias Moraes"
   },
   "dependencies": {
     "com.unity.ugui": "2.0.0"
-  },
-  "samples": [
-    {
-      "displayName": "Basic Bootstrap",
-      "description": "Code-only bootstrap, typed menu and child dialog. Create and wire your own prefabs and database.",
-      "path": "Samples~/BasicBootstrap"
-    }
-  ]
+  }
 }

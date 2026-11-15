@@ -1,0 +1,76 @@
+name: Release Unity Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag to release (for example v0.2.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate tag and build unitypackage
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { printf 'Expected a vMAJOR.MINOR.PATCH tag\n' >&2; exit 1; }
+          test "$(git rev-parse HEAD)" = "$(git rev-parse --verify "refs/tags/$TAG^{commit}")"
+          python3 tools/build_unitypackage.py --expected-version "$TAG" --output-dir dist
+          (cd dist && sha256sum --check SHA256SUMS)
+
+      - name: Publish release and download link
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets=(dist/*.unitypackage)
+          test "${#assets[@]}" -eq 1
+          test -f "${assets[0]}"
+          asset_name="$(basename "${assets[0]}")"
+          package_name="$(python3 -c 'import json; print(json.load(open("package.json"))["displayName"])')"
+          download_url="https://github.com/$GH_REPO/releases/download/$TAG/$asset_name"
+          notes="$RUNNER_TEMP/release-notes.md"
+          printf '%s\n' \
+            "## Download" \
+            "[Download $asset_name]($download_url)" \
+            "" \
+            'Import with **Assets > Import Package > Custom Package** in Unity.' \
+            'Includes runtime scripts and documentation under Assets/RafosDev.' \
+            'See the README for Unity/uGUI requirements. Do not install both UPM and Assets copies.' \
+            "" \
+            'This repository is private: downloading requires an authorized GitHub account.' \
+            'After import into your project, builds do not need credentials for this package repository.' \
+            'SHA256SUMS is attached for download verification.' > "$notes"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[0]}" dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --title "$package_name $TAG" --notes-file "$notes"
+          else
+            gh release create "$TAG" "${assets[0]}" dist/SHA256SUMS \
+              --verify-tag --title "$package_name $TAG" --notes-file "$notes" --latest
+          fi
+          gh release view "$TAG" --json url,assets
+          printf '## Release\n[Release and download](https://github.com/%s/releases/tag/%s)\n' "$GH_REPO" "$TAG" >> "$GITHUB_STEP_SUMMARY"

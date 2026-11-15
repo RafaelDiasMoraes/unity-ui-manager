@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Restore the original minimal UIManager/BaseView/UIDatabase/BaseViewController structure; remove the added lifecycle framework and samples.
+- Add tag/manual GitHub Release workflow and downloadable `.unitypackage` with checksums.
+- Document Assets-based imports for builds without private Git package authentication.
+
 ## 0.2.0
 
 - Rename package ID to `com.rafosdev.ui-manager` and namespaces/assemblies to `RafosDev.UI`.

@@ -1,61 +1,60 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 namespace RafosDev.UI
 {
-    [CreateAssetMenu(fileName = "UIDatabase", menuName = "UI Manager/UI Database")]
-    public sealed class UIDatabase : ScriptableObject
+    [CreateAssetMenu(fileName = "UIDatabase", menuName = "ScriptableObjects/UIDatabase", order = 1)]
+    public class UIDatabase : ScriptableObject
     {
-        [SerializeField, Tooltip("One prefab per concrete BaseView type. First registration wins on duplicates.")]
-        private List<BaseView> _viewList = new();
+        [SerializeField] private List<BaseView>? viewList = new();
         private readonly Dictionary<Type, BaseView> _views = new();
 
+        [ContextMenu("Reset UIDataBase")]
         private void OnEnable()
         {
-            Rebuild();
-        }
-
-        private void OnValidate()
-        {
-            Rebuild();
-        }
-
-        [ContextMenu("Rebuild Lookup")]
-        public void Rebuild()
-        {
             _views.Clear();
-            if (_viewList == null)
+            if (viewList == null)
             {
                 return;
             }
 
-            foreach (BaseView view in _viewList)
+            foreach (BaseView view in viewList)
             {
                 if (view == null)
                 {
                     continue;
                 }
 
-                Type type = view.GetType();
-                if (!_views.ContainsKey(type))
+                Type viewType = view.GetType();
+                if (_views.ContainsKey(viewType))
                 {
-                    _views.Add(type, view);
+                    Debug.LogWarning($"Duplicate view found for {viewType}, skipping {view}");
+                    continue;
                 }
+
+                _views.Add(view.GetType(), view);
             }
         }
 
-        public bool TryGetView<T>(out T? view) where T : BaseView
+        public bool TryGetView<T>([NotNullWhen(true)] out T? view) where T : BaseView
         {
-            if (_views.TryGetValue(typeof(T), out BaseView? registered) && registered != null && registered is T typed)
+            view = null;
+            if (!_views.TryGetValue(typeof(T), out BaseView? viewInstance))
             {
-                view = typed;
-                return true;
+                return false;
             }
 
-            view = null;
-            return false;
+            if (viewInstance is not T tView)
+            {
+                return false;
+            }
+
+            view = tView;
+            return true;
+
         }
     }
 }

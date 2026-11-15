@@ -7,3 +7,5 @@
 *.sln
 *.slnx
 .DS_Store
+dist/
+*.unitypackage
