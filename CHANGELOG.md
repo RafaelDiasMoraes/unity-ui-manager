@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Load view prefabs on demand. The UI manager uses Addressables when
+  `UI_MANAGER_ADDRESSABLES` is defined and Resources otherwise.
+- Make `UIManager` disposable so the owner can destroy pooled views and release
+  Addressables handles during teardown.
+- Replace UIDatabase prefab references with view types and load keys. Existing
+  databases need their entries updated in the Inspector.
+
 ## 0.2.1
 
 - Restore the original minimal UIManager/BaseView/UIDatabase/BaseViewController structure; remove the added lifecycle framework and samples.
